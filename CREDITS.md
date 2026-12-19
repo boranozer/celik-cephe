@@ -9,5 +9,5 @@ Oyundaki gerçek ses kayıtları aşağıdaki ücretsiz lisanslı kaynaklardan a
 | `rumble_*.mp3` | bretbernhoft, "Rumbling Sound Effects" ([OpenGameArt](https://opengameart.org/content/rumbling-sound-effects)) | CC0 1.0 |
 | `engine_0.mp3` | pauliuw, "Engine sounds" ([OpenGameArt](https://opengameart.org/node/4438)) | CC0 1.0 |
 
-Müzik ve diğer tüm sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
-3D modeller ve dokular `tools/blender/` betikleriyle bu proje için üretilmiştir.
+Demir Yürüyüş, Çelik Cephe için bestelenen 144 BPM özgün enstrümantal parçadır. MIDI düzenlemesi ve çevrimdışı miks araçları proje klasöründedir. Dinamik müzik ve diğer sentezlenmiş sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
+3D modeller ve dokular Blender ve Three.js ile bu proje için üretilmiştir.

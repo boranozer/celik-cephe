@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/celik-cephe/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/celik-cephe/assets/index-QMMnMOzY.js"></script>
+  <script type="module" crossorigin src="/celik-cephe/assets/index-OepBMh9v.js"></script>
   <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-CnMFPFNM.css">
 </head>
 <body>
@@ -20,13 +20,13 @@
     <div id="menu-main" class="menu-page">
       <button class="big" id="btn-skirmish">Yapay Zekâya Karşı</button>
       <button class="big" id="btn-multi">Çok Oyunculu</button>
-      <button class="big" id="btn-hangar">Araç Hangarı</button>
+      <button class="big" id="btn-hangar">Araçlar ve Binalar</button>
       <button class="big" id="btn-howto">Nasıl Oynanır</button>
     </div>
 
     <div id="menu-hangar" class="menu-page hidden">
-      <div class="row"><button id="close-hangar">‹ Ana Menü</button><select aria-label="Ülke" id="country-list"></select><select aria-label="General" id="general-list"></select></div>
-      <div class="studio"><canvas id="turntable" aria-label="Aracı döndürmek için sürükle"></canvas><small>↔ Sürükleyerek döndür</small></div>
+      <div class="row"><button id="close-hangar">‹ Ana Menü</button><select id="hangar-type" aria-label="Kategori"><option value="units">Araçlar</option><option value="bases">Binalar</option></select><select aria-label="Ülke" id="country-list"></select><select aria-label="General" id="general-list"></select></div>
+      <div class="studio"><canvas id="turntable" aria-label="Modeli döndürmek için sürükle"></canvas><small>↔ Sürükleyerek döndür</small></div>
       <div id="unit-role"></div><h2 id="unit-title"></h2>
       <div id="unit-desc"></div><div id="unit-cost"></div><div id="unit-stats"></div>
     </div>
@@ -53,6 +53,7 @@
     <div id="menu-multi" class="menu-page hidden">
       <h2>Çok Oyunculu</h2>
       <label class="field">Komutan adı <input id="mp-name" maxlength="16" /></label>
+      <p hidden id="peer-note">Odayı kuran oyuncu maçı kendi tarayıcısında çalıştırır. Yalnızca güvendiğin arkadaşlarını davet et. Doğrudan bağlantıda oyuncular birbirlerinin IP adreslerini görebilir.</p>
       <label class="field">Sunucu <input id="mp-server" /></label>
       <div class="row">
         <button class="primary" id="btn-create">Oda Kur</button>
@@ -104,6 +105,7 @@
   <div id="menu-btn" title="Menü">☰</div>
   <div id="ingame-menu" class="hidden">
     <button id="btn-resume">Devam</button>
+    <button id="btn-score">Müzik · Demir Yürüyüş</button>
     <button id="btn-mute">Sesi Kapat</button>
     <button id="btn-surrender">Teslim Ol</button>
     <button id="btn-quit">Ana Menü</button>
