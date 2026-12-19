@@ -1,0 +1,13 @@
+# Emeği Geçenler / Ses Kaynakları
+
+Oyundaki gerçek ses kayıtları aşağıdaki ücretsiz lisanslı kaynaklardan alınıp kırpıldı, normalize edildi ve işlendi (`public/sounds/`).
+
+| Oyundaki dosyalar | Kaynak | Lisans |
+|---|---|---|
+| `rifle_*.mp3`, `cannon_*.mp3` (perdesi düşürülmüş tüfek kaydı) | "gunshot sounds", Vincent Sevedge (Tabasco), [OpenGameArt](https://opengameart.org/content/gunshot-sounds) | OpenGameArt sayfasında CC0; paketin içindeki dosya CC-BY 3.0 diyor, bu yüzden güvenli tarafta kalıp atıf veriyoruz: © 2009 Vincent Sevedge, CC BY 3.0 |
+| `explosion_*.mp3`, `explosion_big_*.mp3` | Kenney, "Sci-fi Sounds" ([kenney.nl](https://kenney.nl/assets/sci-fi-sounds)), "150 Combat Sound Effects" derlemesi üzerinden ([OpenGameArt](https://opengameart.org/node/195932)) | CC0 1.0 |
+| `rumble_*.mp3` | bretbernhoft, "Rumbling Sound Effects" ([OpenGameArt](https://opengameart.org/content/rumbling-sound-effects)) | CC0 1.0 |
+| `engine_0.mp3` | pauliuw, "Engine sounds" ([OpenGameArt](https://opengameart.org/node/4438)) | CC0 1.0 |
+
+Müzik ve diğer tüm sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
+3D modeller ve dokular `tools/blender/` betikleriyle bu proje için üretilmiştir.

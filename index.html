@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Çelik Cephe</title>
+<link rel="preload" href="/celik-cephe/cephe.jpg" as="image" fetchpriority="high" />
+  <script type="module" crossorigin src="/celik-cephe/assets/index-QMMnMOzY.js"></script>
+  <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-CnMFPFNM.css">
+</head>
+<body>
+<canvas id="view"></canvas>
+
+<!-- ============ ANA MENÜ ============ -->
+<div id="menu" class="screen">
+  <div class="menu-bg"></div>
+  <div class="menu-box">
+    <h1>ÇELİK <span>CEPHE</span></h1>
+    <div class="subtitle">Gerçek zamanlı strateji</div>
+    <div id="menu-main" class="menu-page">
+      <button class="big" id="btn-skirmish">Yapay Zekâya Karşı</button>
+      <button class="big" id="btn-multi">Çok Oyunculu</button>
+      <button class="big" id="btn-hangar">Araç Hangarı</button>
+      <button class="big" id="btn-howto">Nasıl Oynanır</button>
+    </div>
+
+    <div id="menu-hangar" class="menu-page hidden">
+      <div class="row"><button id="close-hangar">‹ Ana Menü</button><select aria-label="Ülke" id="country-list"></select><select aria-label="General" id="general-list"></select></div>
+      <div class="studio"><canvas id="turntable" aria-label="Aracı döndürmek için sürükle"></canvas><small>↔ Sürükleyerek döndür</small></div>
+      <div id="unit-role"></div><h2 id="unit-title"></h2>
+      <div id="unit-desc"></div><div id="unit-cost"></div><div id="unit-stats"></div>
+    </div>
+    <div id="menu-setup" class="menu-page hidden">
+      <h2 id="setup-title">Oyun Kurulumu</h2>
+      <div class="briefing">
+        <canvas id="preview" width="256" height="256"></canvas>
+        <div><select id="map" aria-label="Harita"></select><p id="terrain-note"></p>
+        <select id="controls" aria-label="Kontroller"><option value="classic">Klasik · Sol tıkla emir</option><option value="modern">Modern · Sağ tıkla emir</option></select></div>
+      </div>
+      <div class="doctrine"><span id="loading" role="status">Modeller %0</span><img hidden id="showcase" alt="Generale özel araç"><div><b id="unique-name">GENERALE ÖZEL</b><div id="strategy"></div></div></div>
+      <div id="slots"></div>
+      <div class="row" id="ai-controls">
+        <button id="btn-add-ai">+ Yapay Zekâ Ekle</button>
+        <label>Zorluk <select id="ai-diff"><option value="1">Normal</option><option value="2">Zor</option><option value="3">Acımasız</option></select></label>
+      </div>
+      <div id="room-info" class="hidden"></div>
+      <div class="row">
+        <button id="btn-back">Geri</button>
+        <button class="primary" id="btn-start">Savaşı Başlat</button>
+      </div>
+    </div>
+
+    <div id="menu-multi" class="menu-page hidden">
+      <h2>Çok Oyunculu</h2>
+      <label class="field">Komutan adı <input id="mp-name" maxlength="16" /></label>
+      <label class="field">Sunucu <input id="mp-server" /></label>
+      <div class="row">
+        <button class="primary" id="btn-create">Oda Kur</button>
+      </div>
+      <div class="row">
+        <input id="mp-code" placeholder="Oda kodu" maxlength="6" style="text-transform:uppercase" />
+        <button id="btn-join">Odaya Katıl</button>
+      </div>
+      <div id="mp-status" class="status"></div>
+      <div class="row"><button id="btn-back2">Geri</button></div>
+    </div>
+
+    <div id="menu-howto" class="menu-page hidden">
+      <h2>Nasıl Oynanır</h2>
+      <ul class="howto">
+        <li><b>Sol tık / sürükle:</b> birim seç. <b>Shift</b> ile ekle, <b>çift tık</b> ile ekrandaki aynı tür birimleri seç.</li>
+        <li>Klasik düzende sol tıkla emir ver, sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. Alt ile rota noktası ekle.</li>
+        <li><b>Shift</b> basılıyken tek birimin azami menzilini gör. <b>B</b> üsse çekil. <b>Home</b> kamera açısını sıfırla. Turkuaz halka tankın destek avantajını gösterir.</li>
+        <li><b>Q</b> tüm savaşçılar · <b>E</b> ekrandaki aynı tür · <b>EE</b> haritadaki aynı tür · <b>G</b> bölge koru · <b>F</b> istihkama git.</li>
+        <li><b>A + tık:</b> saldırarak ilerle. <b>S:</b> dur. <b>Ctrl+1..9:</b> grup ata, <b>1..9:</b> grubu seç.</li>
+        <li><b>Ok tuşları / ekran kenarı:</b> kamera. <b>Fare tekeri:</b> yakınlaş. <b>Orta tuş sürükle:</b> kamerayı döndür. <b>H:</b> karargâha dön. <b>Boşluk:</b> son uyarıya git.</li>
+        <li>İstihkam aracıyla bina kur. <b>İkmal Merkezi</b>ni ikmal depolarının yanına kur, kamyonlar kaynağı taşır.</li>
+        <li>Enerji yetersizse üretim yavaşlar ve kuleler çalışmaz.</li>
+        <li>Düşman yok ettikçe <b>komutan rütbesi</b> kazanırsın. Puanlarla <b>Komutan Güçleri</b>ni aç (sol üst).</li>
+        <li>Birimler savaştıkça gazileşir: daha güçlü ve dayanıklı olurlar.</li>
+      </ul>
+      <div class="row"><button id="btn-back3">Geri</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ OYUN ARAYÜZÜ ============ -->
+<div id="hud" class="hidden">
+  <div id="topbar">
+    <div id="powers-btn" title="Komutan Güçleri">★ <span id="rank">1</span> <small id="points"></small></div>
+    <div id="msgs"></div>
+    <div id="res"><span id="credits">$0</span><div id="powerbar"><div id="powerfill"></div><span id="powertext"></span></div></div>
+  </div>
+  <div id="powers-panel" class="hidden"></div>
+  <div id="bottombar">
+    <div id="minimap-wrap"><canvas id="minimap" width="220" height="220"></canvas></div>
+    <div id="selinfo"></div>
+    <div id="cmdgrid"></div>
+  </div>
+  <div id="tooltip" class="hidden"></div>
+  <div id="selbox" class="hidden"></div>
+  <div id="modehint" class="hidden"></div>
+  <div id="gameover" class="hidden"></div>
+  <div id="menu-btn" title="Menü">☰</div>
+  <div id="ingame-menu" class="hidden">
+    <button id="btn-resume">Devam</button>
+    <button id="btn-mute">Sesi Kapat</button>
+    <button id="btn-surrender">Teslim Ol</button>
+    <button id="btn-quit">Ana Menü</button>
+  </div>
+  <div id="chat" class="hidden"><div id="chatlog"></div><input id="chatin" class="hidden" maxlength="120" placeholder="Mesaj (Enter)" /></div>
+</div>
+</body>
+</html>

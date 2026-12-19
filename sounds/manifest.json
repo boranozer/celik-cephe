@@ -1,0 +1,42 @@
+{
+ "cannon": [
+  "cannon_0.mp3",
+  "cannon_1.mp3",
+  "cannon_2.mp3",
+  "cannon_3.mp3",
+  "cannon_4.mp3"
+ ],
+ "engine": [
+  "engine_0.mp3"
+ ],
+ "explosion": [
+  "explosion_0.mp3",
+  "explosion_1.mp3",
+  "explosion_2.mp3",
+  "explosion_3.mp3",
+  "explosion_4.mp3"
+ ],
+ "explosion_big": [
+  "explosion_big_0.mp3",
+  "explosion_big_1.mp3",
+  "explosion_big_2.mp3",
+  "explosion_big_3.mp3"
+ ],
+ "rifle": [
+  "rifle_0.mp3",
+  "rifle_1.mp3",
+  "rifle_2.mp3",
+  "rifle_3.mp3",
+  "rifle_4.mp3",
+  "rifle_5.mp3",
+  "rifle_6.mp3",
+  "rifle_7.mp3",
+  "rifle_8.mp3",
+  "rifle_9.mp3"
+ ],
+ "rumble": [
+  "rumble_0.mp3",
+  "rumble_1.mp3",
+  "rumble_2.mp3"
+ ]
+}
