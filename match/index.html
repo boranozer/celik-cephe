@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-dNDgAKSv.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DqDjrCux.css">
+  <script type="module" crossorigin src="/assets/index-BlQwBL8_.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-BUO0wami.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -34,7 +34,7 @@
       <h2 id="setup-title">Oyun Kurulumu</h2>
       <div class="briefing">
         <canvas id="preview" width="256" height="256"></canvas>
-        <div><select id="map" aria-label="Harita"></select><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
+        <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
         <select id="controls" aria-label="Kontroller"><option value="classic">Klasik · Sol tıkla emir</option><option value="modern">Modern · Sağ tıkla emir</option></select></div>
       </div>
       <div class="doctrine"><span id="loading" role="status">Modeller %0</span><img hidden id="showcase" alt="Generale özel araç"><div><b id="unique-name">GENERALE ÖZEL</b><div id="strategy"></div></div></div>
@@ -77,8 +77,12 @@
         <li><b>A + tık:</b> saldırarak ilerle. <b>S:</b> dur. <b>Ctrl+1..9:</b> grup ata, <b>1..9:</b> grubu seç.</li>
         <li><b>Ok tuşları / ekran kenarı:</b> kamera. <b>Fare tekeri:</b> yakınlaş. <b>Orta tuş sürükle:</b> kamerayı döndür. <b>H:</b> karargâha dön. <b>Boşluk:</b> son uyarıya git.</li>
         <li>İstihkam aracıyla bina kur. <b>İkmal Merkezi</b>ni ikmal depolarının yanına kur, kamyonlar kaynağı taşır.</li>
-        <li>Enerji yetersizse üretim yavaşlar ve kuleler çalışmaz.</li>
-        <li>Düşman yok ettikçe <b>komutan rütbesi</b> kazanırsın. Puanlarla <b>Komutan Güçleri</b>ni aç (sol üst).</li>
+        <li>Enerji yetersizse üretim yavaşlar; kuleler, mini harita, borsa ve füze dolumu durur.</li>
+        <li><b>Petrol kuyusu:</b> piyade seçip tarafsız kuyuya tıkla. 6 saniyede ele geçirir, bonus ve sürekli gelir verir.</li>
+        <li><b>Sivil binalar:</b> piyade seçip binaya tıkla, en fazla 5 piyade girer ve içeriden ateş eder. Termobarik ve topçu ateşi temizler.</li>
+        <li><b>Gizli birimler</b> ateş etmedikçe görünmez. Savunma kulesi, karargâh, hava savunma aracı ve keşif araçları onları açığa çıkarır.</li>
+        <li><b>Ar-Ge Merkezi</b>nde kalıcı yükseltme araştır. <b>Lojistik Borsası</b> depolar bitince gelir sağlar. <b>Stratejik Füze Üssü</b> 5 dakikada dolar; sayacı herkes görür.</li>
+        <li>Düşman yok ettikçe <b>komutan rütbesi</b> kazanırsın. Puanlarla <b>Komutan Güçleri</b>ni aç (sol üst). Puanlar hepsine yetmez, seçim yap.</li>
         <li>Birimler savaştıkça gazileşir: daha güçlü ve dayanıklı olurlar.</li>
       </ul>
       <div class="row"><button id="btn-back3">Geri</button></div>
@@ -93,6 +97,7 @@
     <div id="msgs"></div>
     <div id="res"><span id="credits">$0</span><div id="powerbar"><div id="powerfill"></div><span id="powertext"></span></div></div>
   </div>
+  <div id="superbar" class="hidden"></div>
   <div id="powers-panel" class="hidden"></div>
   <div id="bottombar">
     <div id="minimap-wrap"><canvas id="minimap" width="220" height="220"></canvas></div>
@@ -106,6 +111,8 @@
   <div id="menu-btn" title="Menü">☰</div>
   <div id="ingame-menu" class="hidden">
     <button id="btn-resume">Devam</button>
+    <label class="vol">Müzik <input type="range" id="vol-music" min="0" max="100" step="5" value="100"></label>
+    <label class="vol">Efektler <input type="range" id="vol-sfx" min="0" max="100" step="5" value="100"></label>
     <button id="btn-score">Müzik · Son Hücum</button>
     <button id="btn-mute">Sesi Kapat</button>
     <button id="btn-surrender">Teslim Ol</button>

@@ -11,3 +11,7 @@ Oyundaki gerçek ses kayıtları aşağıdaki ücretsiz lisanslı kaynaklardan a
 
 Son Hücum, Demir Yürüyüş’ün iki kaydıyla yeni GarageBand düzenlemesini birleştirir. Demir Yürüyüş, Çelik Cephe için bestelenen 144 BPM özgün enstrümantal parçadır. MIDI düzenlemesi ve çevrimdışı miks araçları proje klasöründedir. Dinamik müzik ve diğer sentezlenmiş sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
 3D modeller ve dokular Blender ve Three.js ile bu proje için üretilmiştir.
+
+Hava aracı döngüleri (rotor, jet, pervane), siren, füze, kuyu, araştırma ve enerji sesleri de aynı ses motorunda sentezlenir; ek dosya kullanılmaz.
+
+Sesli anonslar (`public/sounds/voice/*.mp3`) Adobe Firefly "Konuşma oluştur" aracında ElevenLabs Multilingual v2 modeli ve Eric sesiyle üretildi; kırpma ve telsiz efekti bu projede uygulandı. Yayın öncesinde bu çıktının ticari kullanım koşulları Adobe ve ElevenLabs şartlarından doğrulanmalı.
