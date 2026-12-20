@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: celik-cephe-match
+    runtime: docker
+    region: frankfurt
+    plan: free
+    dockerfilePath: ./Dockerfile.match
+    healthCheckPath: /health
+    autoDeployTrigger: "off"

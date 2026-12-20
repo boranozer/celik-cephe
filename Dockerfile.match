@@ -1,0 +1,13 @@
+FROM node:24-alpine
+WORKDIR /app
+COPY match/package*.json ./
+RUN npm ci --omit=dev --ignore-scripts
+COPY match/server.mjs ./server/server.mjs
+COPY match/index.html cephe.jpg CREDITS.md ./dist/
+COPY match/assets ./dist/assets
+COPY sounds ./dist/sounds
+COPY models ./dist/models
+ENV CLOUD_GAME=1
+USER node
+EXPOSE 8787
+CMD ["node","server/server.mjs"]
