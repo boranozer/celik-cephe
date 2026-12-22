@@ -3,7 +3,7 @@ WORKDIR /app
 COPY match/package*.json ./
 RUN npm ci --omit=dev --ignore-scripts
 COPY match/server.mjs ./server/server.mjs
-COPY match/index.html cephe.jpg CREDITS.md ./dist/
+COPY match/index.html cephe.jpg baslik_iki.webp baslik_tek.webp CREDITS.md ./dist/
 COPY match/assets ./dist/assets
 COPY sounds ./dist/sounds
 COPY models ./dist/models
