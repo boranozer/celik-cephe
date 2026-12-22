@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-mv_uYk7S.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-D_FoM2z_.css">
+  <script type="module" crossorigin src="/assets/index-Yi7DmZZb.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-C5BZMHSq.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -23,7 +23,7 @@
       <button class="big" id="btn-multi">Çok Oyunculu</button>
       <button class="big" id="btn-hangar">Araçlar ve Binalar</button>
       <button class="big" id="btn-howto">Nasıl Oynanır</button>
-      <a class="indir" href="https://github.com/boranozer/celik-cephe/releases/tag/windows" target="_blank" rel="noopener">⬇ Windows ve Mac uygulamasını indir <small>Daha gerçekçi görüntü, aynı odalar</small></a>
+      <a class="indir" href="https://github.com/boranozer/celik-cephe-indir/releases/tag/oyun" target="_blank" rel="noopener">⬇ Windows ve Mac uygulamasını indir <small>Daha gerçekçi görüntü, aynı odalar</small></a>
     </div>
 
     <div id="menu-hangar" class="menu-page hidden">
@@ -83,8 +83,9 @@
         <li><b>Petrol kuyusu:</b> piyade seçip tarafsız kuyuya tıkla. 6 saniyede ele geçirir, bonus ve sürekli gelir verir.</li>
         <li><b>Sivil binalar:</b> piyade seçip binaya tıkla, en fazla 5 piyade girer ve içeriden ateş eder. Termobarik ve topçu ateşi temizler.</li>
         <li><b>Gizli birimler</b> ateş etmedikçe görünmez. Savunma kulesi, karargâh, hava savunma aracı ve keşif araçları onları açığa çıkarır.</li>
+        <li><b>Tamir:</b> İstihkam Aracını seçip hasarlı binana tıkla ya da <b>J</b> tuşunu kullan; ücretsiz onarır, birkaç araç birlikte daha hızlıdır.</li>
         <li><b>Ordu limiti:</b> birlikler yer tutar (piyade 1, kara aracı 2, hava aracı 3) ve toplam, üssünün beslediği yeri aşamaz; İkmal Merkezi kurarak artır. <b>Casus</b> (2. kademe kışla) düşman binasına sızıp sabotaj yapar. İstihkam Aracı <b>mayın</b> döşer; <b>Pusu Mevzisi</b> ateş edene kadar görünmez. Düşmanı mini haritada görmek için Karargâhı 2. kademeye çıkar. Binaları seçip <b>Kademe</b> düğmesiyle (K) yükselt: 2. kademe fabrika ağır tankları ve topçuyu, 2. kademe kışla özel piyadeleri açar; 3. kademe Ar-Ge Merkezi ister. <b>Ar-Ge Merkezi</b>nde kalıcı yükseltme araştır; dördü genel, ikisi generaline özeldir (★). Savaşan birimler <b>Onbaşı, Çavuş, Başçavuş</b> olur ve güçlenir. Hava araçları pistte ikmal olurken onarılır. <b>Lojistik Borsası</b> depolar bitince gelir sağlar. <b>Stratejik Füze Üssü</b> 5 dakikada dolar; sayacı herkes görür. Saldırısı ülkeye özgüdür: Türkiye Sürü Fırtınası, ABD Kinetik Darbe, Rusya Termobarik Fırtına, Çin Balistik Yaylım.</li>
-        <li>Düşman yok ettikçe <b>komutan rütbesi</b> kazanırsın. Puanlarla <b>Komutan Güçleri</b>ni aç (sol üst). Puanlar hepsine yetmez, seçim yap.</li>
+        <li>Düşman yok ettikçe <b>yıldız</b> kazanırsın (en çok 5). Soldaki kırmızı şeride tıkla ve puanlarla güç seç: 1★ kalıcı kazanç, 3★ üç kademeli saldırı, 5★ generaline özel büyük güç. Puanlar hepsine yetmez.</li>
         <li>Birimler savaştıkça gazileşir: daha güçlü ve dayanıklı olurlar.</li>
       </ul>
       <div class="row"><button id="btn-back3">Geri</button></div>
@@ -95,13 +96,15 @@
 <!-- ============ OYUN ARAYÜZÜ ============ -->
 <div id="hud" class="hidden">
   <div id="topbar">
-    <div id="powers-btn" title="Komutan Güçleri">★ <span id="rank">1</span> <small id="points"></small></div>
+    <div id="powers-btn" title="Komutan Güçleri">★ Güçler <small id="points"></small></div>
     <div id="msgs"></div>
     <span id="performance-meter" title="Saniyedeki kare sayısı ve sunucuya gidiş dönüş süresi"></span><div id="menu-btn" title="Menü">☰</div><div id="res"><span id="credits">$0</span><span id="armycap" title="Ordu limiti: birliklerinin tuttuğu yer / üssünün beslediği yer. Piyade 1, kara aracı 2, hava aracı 3 yer tutar. İkmal Merkezi kurarak artır."></span><div id="powerbar"><div id="powerfill"></div><span id="powertext"></span></div></div>
   </div>
   <div id="superbar" class="hidden"></div>
   <div id="super-alert" class="hidden"><div id="super-alert-text"></div></div>
   <div id="rank-ribbon" class="hidden"><b>YILDIZ KAZANDIN</b><div id="rank-stars"></div><small id="rank-line"></small></div>
+  <div id="star-ribbon" title="Yıldız güçlerini aç"><div id="sr-stars"></div><div id="sr-bar"><i id="sr-fill"></i></div><small id="sr-text"></small><b id="sr-points"></b></div>
+  <div id="power-dock"></div>
   <div id="powers-panel" class="hidden"></div>
   <div id="bottombar">
     <div id="minimap-wrap"><canvas id="minimap" width="220" height="220"></canvas></div>
