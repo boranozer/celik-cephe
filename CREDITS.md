@@ -9,7 +9,7 @@ Oyundaki gerçek ses kayıtları aşağıdaki ücretsiz lisanslı kaynaklardan a
 | `rumble_*.mp3` | bretbernhoft, "Rumbling Sound Effects" ([OpenGameArt](https://opengameart.org/content/rumbling-sound-effects)) | CC0 1.0 |
 | `engine_0.mp3` | pauliuw, "Engine sounds" ([OpenGameArt](https://opengameart.org/node/4438)) | CC0 1.0 |
 
-Son Hücum, Demir Yürüyüş’ün iki kaydıyla yeni GarageBand düzenlemesini birleştirir. Demir Yürüyüş, Çelik Cephe için bestelenen 144 BPM özgün enstrümantal parçadır. MIDI düzenlemesi ve çevrimdışı miks araçları proje klasöründedir. Dinamik müzik ve diğer sentezlenmiş sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
+Son Hücum, Demir Yürüyüş’ün iki kaydıyla yeni GarageBand düzenlemesini birleştirir. Demir Yürüyüş, Çelik Cephe için bestelenen 144 BPM özgün enstrümantal parçadır. MIDI düzenlemesi ve çevrimdışı miks araçları proje klasöründedir. Fırtına Hattı ve Çelik Nabız (112 BPM) da Çelik Cephe için bestelenen özgün parçalardır; GarageBand ile gelen orkestra örnekleriyle seslendirilip ffmpeg ile miksleştirilmiştir (`tools/storm-score.mjs`, `tools/iron-score.mjs`). Dinamik müzik ve diğer sentezlenmiş sesler oyunun kendi ses motorunda gerçek zamanlı üretilir (`src/game/audio.js`, `src/game/music.js`).
 3D modeller ve dokular Blender ve Three.js ile bu proje için üretilmiştir.
 
 Hava aracı döngüleri (rotor, jet, pervane), siren, füze, kuyu, araştırma ve enerji sesleri de aynı ses motorunda sentezlenir; ek dosya kullanılmaz.
