@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/celik-cephe/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/celik-cephe/assets/index-BGFAWYhn.js"></script>
-  <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-BLF3AKS9.css">
+  <script type="module" crossorigin src="/celik-cephe/assets/index-DycEQ0aT.js"></script>
+  <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-BJsf6B5X.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -34,9 +34,9 @@
     </div>
     <div id="menu-setup" class="menu-page hidden">
       <h2 id="setup-title">Oyun Kurulumu</h2>
+      <div class="setup"><div class="setup-main">
       <div class="briefing">
-        <canvas id="preview" width="256" height="256"></canvas>
-        <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
+        <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select> <button id="reroll" hidden title="Yeni bir rastgele arazi üret">Başka arazi</button><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
         <select id="controls" aria-label="Kontroller"><option value="classic">Klasik · Sol tıkla emir</option><option value="modern">Modern · Sağ tıkla emir</option></select></div>
       </div>
       <div class="doctrine"><span id="loading" role="status">Modeller %0</span><img hidden id="showcase" alt="Generale özel araç"><div><b id="unique-name">GENERALE ÖZEL</b><div id="strategy"></div></div></div>
@@ -50,6 +50,13 @@
         <button id="btn-back">Geri</button>
         <button class="primary" id="btn-start">Savaşı Başlat</button>
       </div>
+      </div><aside class="setup-map">
+        <h3 id="map-title">Harita</h3>
+        <div id="place-who" role="group" aria-label="Kimin yeri seçiliyor"></div>
+        <div id="map-box"><canvas id="preview" width="640" height="640" aria-hidden="true"></canvas><div id="map-spots"></div></div>
+        <p id="map-hint"></p>
+        <div class="map-legend"><span><i style="background:#ffc44d"></i>İkmal deposu</span><span><i class="well"></i>Petrol kuyusu</span><span><i style="background:#36708a"></i>Su</span><span><i style="background:#96604a"></i>Kasaba</span></div>
+      </aside></div>
     </div>
 
     <div id="menu-multi" class="menu-page hidden">
