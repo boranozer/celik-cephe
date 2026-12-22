@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-Dlp4wXlV.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-BcuO97zr.css">
+  <script type="module" crossorigin src="/assets/index-DiMmXUhl.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-r4vWpndW.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -23,6 +23,7 @@
       <button class="big" id="btn-multi">Çok Oyunculu</button>
       <button class="big" id="btn-hangar">Araçlar ve Binalar</button>
       <button class="big" id="btn-howto">Nasıl Oynanır</button>
+      <a class="indir" href="https://github.com/boranozer/celik-cephe/releases/tag/windows" target="_blank" rel="noopener">⬇ Windows ve Mac uygulamasını indir <small>Daha gerçekçi görüntü, aynı odalar</small></a>
     </div>
 
     <div id="menu-hangar" class="menu-page hidden">
@@ -72,7 +73,7 @@
       <ul class="howto">
         <li>Seçim kamerayı birliğe bağlar. L ile takibi değiştir, elle kaydırarak bırak. Üretim binasında ⚑ Konuşlan ile koruma noktası seç.</li>
         <li><b>Sol tık / sürükle:</b> birim seç. <b>Shift</b> ile ekle, <b>çift tık</b> ile ekrandaki aynı tür birimleri seç.</li>
-        <li>Klasik düzende sol tıkla emir ver, sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. Alt ile rota noktası ekle.</li>
+        <li>Klasik düzende sol tıkla emir ver, <b>Esc</b> ya da sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. Alt ile rota noktası ekle. Sıradaki üretimi düğmenin üstündeki <b>✕</b> ile iptal et; klasik düzende sağ tuş gerekmez. Düzeni oyun içindeki menüden de değiştirebilirsin.</li>
         <li><b>Shift</b> basılıyken tek birimin azami menzilini gör. <b>B</b> üsse çekil. <b>Home</b> kamera açısını sıfırla. Turkuaz halka tankın destek avantajını gösterir.</li>
         <li><b>Q</b> tüm savaşçılar · <b>E</b> ekrandaki aynı tür · <b>EE</b> haritadaki aynı tür · <b>G</b> bölge koru · <b>F</b> istihkama git.</li>
         <li><b>A + tık:</b> saldırarak ilerle. <b>S:</b> dur. <b>Ctrl+1..9:</b> grup ata, <b>1..9:</b> grubu seç.</li>
@@ -116,6 +117,7 @@
     <button id="btn-resume">Devam</button>
     <label class="vol">Müzik <input type="range" id="vol-music" min="0" max="100" step="5" value="100"></label>
     <label class="vol">Efektler <input type="range" id="vol-sfx" min="0" max="100" step="5" value="100"></label>
+    <button id="btn-controls" title="Emir verme tuşunu değiştir"></button>
     <button id="btn-score">Müzik · Son Hücum</button>
     <button id="btn-mute">Sesi Kapat</button>
     <button id="btn-surrender">Teslim Ol</button>
