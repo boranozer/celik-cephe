@@ -14,4 +14,4 @@ Son Hücum, Demir Yürüyüş’ün iki kaydıyla yeni GarageBand düzenlemesini
 
 Hava aracı döngüleri (rotor, jet, pervane), siren, füze, kuyu, araştırma ve enerji sesleri de aynı ses motorunda sentezlenir; ek dosya kullanılmaz.
 
-Sesli anonslar (`public/sounds/voice/*.mp3`) Adobe Firefly "Konuşma oluştur" aracında ElevenLabs Multilingual v2 modeli ve Eric sesiyle üretildi; kırpma ve telsiz efekti bu projede uygulandı. Yayın öncesinde bu çıktının ticari kullanım koşulları Adobe ve ElevenLabs şartlarından doğrulanmalı.
+Sesli anonslar (`public/sounds/voice/`) Google AI Studio'da Gemini 3.8 Flash TTS ile üretildi: Türkiye Jett (ana klasör), Rusya Arlo (`ru/`), ABD Kira (`us/`), Çin Cruz (`cn/`); aksanlar üslup tarifiyle verildi. Kırpma ve telsiz efekti bu projede uygulandı. Yayın öncesinde bu çıktının ticari kullanım koşulları Google AI Studio şartlarından doğrulanmalı.
