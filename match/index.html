@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-DfblljMS.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-CkUTIkzb.css">
+  <script type="module" crossorigin src="/assets/index-B4r2umzJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-aWgGXKak.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -19,11 +19,19 @@
     <h1>ÇELİK <span>CEPHE</span></h1>
     <div class="subtitle">Gerçek zamanlı strateji</div>
     <div id="menu-main" class="menu-page">
+      <button class="big" id="btn-missions">Görevler <small id="mission-total"></small></button>
       <button class="big" id="btn-skirmish">Yapay Zekâya Karşı</button>
       <button class="big" id="btn-multi">Çok Oyunculu</button>
       <button class="big" id="btn-hangar">Araçlar ve Binalar</button>
       <button class="big" id="btn-howto">Nasıl Oynanır</button>
       <a class="indir" href="https://github.com/boranozer/celik-cephe-indir/releases/tag/oyun" target="_blank" rel="noopener">⬇ Windows ve Mac uygulamasını indir <small>Daha gerçekçi görüntü, aynı odalar</small></a>
+    </div>
+
+    <div id="menu-missions" class="menu-page hidden">
+      <h2>Türkiye Görevleri</h2>
+      <p class="mission-note">Oyuna yeni başlıyorsan ilk görev her şeyi adım adım gösterir. Her görevde üç yıldız kazanabilirsin.</p>
+      <div id="mission-list"></div>
+      <div class="row"><button id="btn-back4">Geri</button><span id="mission-status" role="status"></span></div>
     </div>
 
     <div id="menu-hangar" class="menu-page hidden">
@@ -109,6 +117,7 @@
   </div>
   <div id="superbar" class="hidden"></div>
   <div id="super-alert" class="hidden"><div id="super-alert-text"></div></div>
+  <div id="mission" class="hidden"><div id="mi-say"><b>Telsiz</b><p></p></div><div id="mi-body"></div></div>
   <div id="rank-ribbon" class="hidden"><b>YILDIZ KAZANDIN</b><div id="rank-stars"></div><small id="rank-line"></small></div>
   <div id="star-ribbon" title="Yıldız güçlerini aç"><div id="sr-stars"></div><div id="sr-bar"><i id="sr-fill"></i></div><small id="sr-text"></small><b id="sr-points"></b></div>
   <div id="left-dock"><button id="super-key" class="hidden"></button><div id="power-dock"></div></div>
