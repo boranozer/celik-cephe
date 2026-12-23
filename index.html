@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/celik-cephe/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/celik-cephe/assets/index-DKeqkKPO.js"></script>
-  <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-CQACdGC5.css">
+  <script type="module" crossorigin src="/celik-cephe/assets/index-Zff5riae.js"></script>
+  <link rel="stylesheet" crossorigin href="/celik-cephe/assets/index-U9cbDA4c.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -22,6 +22,7 @@
       <button class="big" id="btn-missions">Görevler <small id="mission-total"></small></button>
       <button class="big" id="btn-skirmish">Yapay Zekâya Karşı</button>
       <button class="big" id="btn-multi">Çok Oyunculu</button>
+      <button class="big" id="btn-profile">Komutan Profili <small id="profile-rank"></small></button>
       <button class="big" id="btn-hangar">Araçlar ve Binalar</button>
       <button class="big" id="btn-howto">Nasıl Oynanır</button>
       <a class="indir" href="https://github.com/boranozer/celik-cephe-indir/releases/tag/oyun" target="_blank" rel="noopener">⬇ Windows ve Mac uygulamasını indir <small>Daha gerçekçi görüntü, aynı odalar</small></a>
@@ -33,6 +34,12 @@
       <p class="mission-note">Oyuna yeni başlıyorsan Türkiye'nin ilk görevi her şeyi adım adım gösterir. Her görevde üç yıldız kazanabilirsin.</p>
       <div id="mission-list"></div>
       <div class="row"><button id="btn-back4">Geri</button><span id="mission-status" role="status"></span></div>
+    </div>
+
+    <div id="menu-profile" class="menu-page hidden">
+      <h2>Komutan Profili</h2>
+      <div id="profile"></div>
+      <div class="row"><button id="btn-back5">Geri</button></div>
     </div>
 
     <div id="menu-hangar" class="menu-page hidden">
@@ -52,6 +59,7 @@
       <div id="slots"></div>
       <div class="row" id="ai-controls">
         <button id="btn-add-ai">+ Yapay Zekâ Ekle</button>
+        <button id="btn-fill-ai">Boş yerleri doldur</button>
         <label>Zorluk <select id="ai-diff"><option value="0">Kolay</option><option value="1">Normal</option><option value="2">Zor</option><option value="3">Acımasız</option></select></label>
       </div>
       <div id="room-info" class="hidden"></div>
@@ -106,6 +114,7 @@
         <li><b>Şişme Kule ve Şişme Santral:</b> ucuz sahte binalar. Düşman 9 metreye gelene ya da tespit birimi görene kadar gerçek sanır. Ar-Ge'deki <b>Füze Önleyici</b> ana tanklara gelen bir füzeyi havada vurdurur.</li>
         <li>Düşman yok ettikçe <b>yıldız</b> kazanırsın (en çok 5). Soldaki kırmızı şeride tıkla ve puanlarla güç seç: 1★ kalıcı kazanç, 3★ üç kademeli saldırı, 5★ generaline özel büyük güç. Puanlar hepsine yetmez.</li>
         <li>Birimler savaştıkça gazileşir: daha güçlü ve dayanıklı olurlar.</li>
+        <li><b>Komutan Profili</b> biten maçlarını, rütbeni ve madalyalarını tutar. Son beş maçını oradan ya da maç sonunda <b>Maçı tekrar izle</b> ile sissiz izlersin; <b>Boşluk</b> duraklatır.</li>
       </ul>
       <div class="row"><button id="btn-back3">Geri</button></div>
     </div>
@@ -142,6 +151,7 @@
     <label class="vol">Efektler <input type="range" id="vol-sfx" min="0" max="100" step="5" value="100"></label>
     <button id="btn-controls" title="Emir verme tuşunu değiştir"></button>
     <button id="btn-score">Müzik · Son Hücum</button>
+    <button id="btn-talk"></button>
     <button id="btn-mute">Sesi Kapat</button>
     <button id="btn-surrender">Teslim Ol</button>
     <button id="btn-quit">Ana Menü</button>
