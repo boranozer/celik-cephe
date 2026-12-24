@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-d5xNOXy_.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DxOo155K.css">
+  <script type="module" crossorigin src="/assets/index-fWltYcEB.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-DPrxJ2hv.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -52,7 +52,7 @@
       <h2 id="setup-title">Oyun Kurulumu</h2>
       <div class="setup"><div class="setup-main">
       <div class="briefing">
-        <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select> <button id="reroll" hidden title="Yeni bir rastgele arazi üret">Başka arazi</button><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
+        <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select> <select id="season" aria-label="Mevsim" title="Mevsim: yalnız görünüş değişir, harita ve kurallar aynıdır"><option value="">Mevsim: Yaz</option><option value="kis">Mevsim: Kış</option></select> <select id="weather" aria-label="Hava" title="Değişken: maçta arada bir fırtına çıkar, bir dakika kadar herkesin görüşü kısalır"><option value="">Hava: Açık</option><option value="1">Hava: Değişken</option></select> <button id="reroll" hidden title="Yeni bir rastgele arazi üret">Başka arazi</button><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
         <select id="controls" aria-label="Kontroller"><option value="classic">Klasik · Sol tıkla emir</option><option value="modern">Modern · Sağ tıkla emir</option></select></div>
       </div>
       <div class="doctrine"><span id="loading" role="status">Modeller %0</span><img hidden id="showcase" alt="Generale özel araç"><div><b id="unique-name">GENERALE ÖZEL</b><div id="strategy"></div></div></div>
@@ -97,7 +97,7 @@
       <ul class="howto">
         <li>Seçim kamerayı birliğe bağlar. L ile takibi değiştir, elle kaydırarak bırak. Üretim binasında ⚑ Konuşlan ile koruma noktası seç.</li>
         <li><b>Sol tık / sürükle:</b> birim seç. <b>Shift</b> ile ekle, <b>çift tık</b> ile ekrandaki aynı tür birimleri seç.</li>
-        <li>Klasik düzende sol tıkla emir ver, <b>Esc</b> ya da sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. Alt ile rota noktası ekle. Sıradaki üretimi düğmenin üstündeki <b>✕</b> ile iptal et; klasik düzende sağ tuş gerekmez. Düzeni oyun içindeki menüden de değiştirebilirsin.</li>
+        <li>Klasik düzende sol tıkla emir ver, <b>Esc</b> ya da sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. <b>Shift</b> ile sıralı hedef ve rota ver: uçaklar seçtiğin binaları sırayla vurur. <b>T</b> devriye, <b>G</b> bölge koruma. Sıradaki üretimi düğmenin üstündeki <b>✕</b> ile iptal et; klasik düzende sağ tuş gerekmez. Düzeni oyun içindeki menüden de değiştirebilirsin.</li>
         <li><b>Shift</b> basılıyken tek birimin azami menzilini gör. <b>B</b> üsse çekil. <b>Home</b> kamera açısını sıfırla. Turkuaz halka tankın destek avantajını gösterir.</li>
         <li><b>Q</b> tüm savaşçılar · <b>E</b> ekrandaki aynı tür · <b>EE</b> haritadaki aynı tür · <b>G</b> bölge koru · <b>F</b> istihkama git.</li>
         <li><b>A + tık:</b> saldırarak ilerle. <b>S:</b> dur. <b>Ctrl+1..9:</b> grup ata, <b>1..9:</b> grubu seç.</li>
