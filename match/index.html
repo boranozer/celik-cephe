@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Çelik Cephe</title>
 <link rel="preload" href="/cephe.jpg" as="image" fetchpriority="high" />
-  <script type="module" crossorigin src="/assets/index-Dt7oF5Da.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/index-DPrxJ2hv.css">
+  <script type="module" crossorigin src="/assets/index-DXqfx8NJ.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-B9rk3Jkd.css">
 </head>
 <body>
 <canvas id="view"></canvas>
@@ -50,6 +50,7 @@
     </div>
     <div id="menu-setup" class="menu-page hidden">
       <h2 id="setup-title">Oyun Kurulumu</h2>
+      <div id="talk-row" class="row" hidden></div>
       <div class="setup"><div class="setup-main">
       <div class="briefing">
         <div><select id="map" aria-label="Harita"></select> <select id="mapsize" aria-label="Harita boyutu" title="Harita boyutu"></select> <select id="season" aria-label="Mevsim" title="Mevsim: yalnız görünüş değişir, harita ve kurallar aynıdır"><option value="">Mevsim: Yaz</option><option value="kis">Mevsim: Kış</option></select> <select id="weather" aria-label="Hava" title="Değişken: maçta arada bir fırtına çıkar, bir dakika kadar herkesin görüşü kısalır"><option value="">Hava: Açık</option><option value="1">Hava: Değişken</option></select> <button id="reroll" hidden title="Yeni bir rastgele arazi üret">Başka arazi</button><p id="terrain-note"></p><button id="survey" hidden title="Yapay zekâya karşı savaş sisi olmadan oyna">Haritayı Keşfet</button> <button id="sortie" hidden title="Seçtiğin generalin tüm hava araçlarıyla tek oyunculu antrenman">Filo Tatbikatı</button> <button id="armor-drill" hidden title="Ana tank, general tankı, zırhlı ve topçu ile başla">Kara Tatbikatı</button>
@@ -98,7 +99,7 @@
         <li>Seçim kamerayı birliğe bağlar. L ile takibi değiştir, elle kaydırarak bırak. Üretim binasında ⚑ Konuşlan ile koruma noktası seç.</li>
         <li><b>Sol tık / sürükle:</b> birim seç. <b>Shift</b> ile ekle, <b>çift tık</b> ile ekrandaki aynı tür birimleri seç.</li>
         <li>Klasik düzende sol tıkla emir ver, <b>Esc</b> ya da sağ tıkla seçimi bırak. Modern düzende sağ tıkla emir ver. <b>Shift</b> ile sıralı hedef ve rota ver: uçaklar seçtiğin binaları sırayla vurur. <b>T</b> devriye, <b>G</b> bölge koruma. Sıradaki üretimi düğmenin üstündeki <b>✕</b> ile iptal et; klasik düzende sağ tuş gerekmez. Düzeni oyun içindeki menüden de değiştirebilirsin.</li>
-        <li><b>Shift</b> basılıyken tek birimin azami menzilini gör. <b>B</b> üsse çekil. <b>Home</b> kamera açısını sıfırla. Turkuaz halka tankın destek avantajını gösterir.</li>
+        <li><b>Shift</b> basılıyken tek birimin azami menzilini gör. <b>B</b> üsse çekil. <b>Home</b> kamera açısını sıfırla. Çevrimiçi savaşta <b>Tab</b> basılıyken takımınla konuş. Turkuaz halka tankın destek avantajını gösterir.</li>
         <li><b>Q</b> tüm savaşçılar · <b>E</b> ekrandaki aynı tür · <b>EE</b> haritadaki aynı tür · <b>G</b> bölge koru · <b>F</b> istihkama git.</li>
         <li><b>A + tık:</b> saldırarak ilerle. <b>S:</b> dur. <b>Ctrl+1..9:</b> grup ata, <b>1..9:</b> grubu seç.</li>
         <li><b>Ok tuşları / ekran kenarı:</b> kamera. <b>Fare tekeri:</b> yakınlaş. <b>Orta tuş sürükle:</b> kamerayı döndür. <b>H:</b> karargâha dön. <b>Boşluk:</b> son uyarıya git.</li>
@@ -149,6 +150,8 @@
     <button id="btn-resume">Devam</button>
     <label class="vol">Müzik <input type="range" id="vol-music" min="0" max="100" step="5" value="100"></label>
     <label class="vol">Efektler <input type="range" id="vol-sfx" min="0" max="100" step="5" value="100"></label>
+    <label class="vol" id="voice-row" hidden>Konuşma <input type="range" id="vol-voice" min="0" max="100" step="5" value="80"></label>
+    <div id="mute-list"></div>
     <button id="btn-controls" title="Emir verme tuşunu değiştir"></button>
     <button id="btn-score">Müzik · Son Hücum</button>
     <button id="btn-talk"></button>
